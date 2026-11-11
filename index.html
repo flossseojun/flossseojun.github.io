@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서준이네 오락실</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1b1640; --bg2:#2a1f5c; --ink:#fff8ec; --dim:#c9c0ff;
+    --pink:#ff7eb6; --mint:#5ef2c8; --sun:#ffd23f; --sky:#6ec8ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Gowun Dodum',sans-serif;color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, #3b2b86 0, transparent 45%),
+      radial-gradient(circle at 85% 90%, #4a1f6e 0, transparent 50%),
+      var(--bg);
+    min-height:100vh;overflow-x:hidden;
+  }
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s infinite ease-in-out}
+  @keyframes tw{50%{opacity:.1;transform:scale(.5)}}
+
+  main{position:relative;z-index:1;max-width:880px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
+  header{text-align:center;margin-bottom:14px;flex:none}
+  .badge{display:inline-block;font-family:'Jua';font-size:14px;letter-spacing:2px;
+    color:var(--bg);background:var(--sun);padding:4px 12px;border-radius:99px;margin-bottom:8px;
+    box-shadow:0 4px 0 #b8901a}
+  h1{font-family:'Jua';font-weight:400;font-size:clamp(32px,8.5vw,60px);line-height:1.05;
+    text-shadow:0 5px 0 #ff4f97, 0 10px 24px rgba(255,79,151,.45)}
+  .sub{margin-top:6px;color:var(--dim);font-size:15px}
+
+  .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:18px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:14px}}
+
+  .card{
+    display:flex;flex-direction:column;min-height:0;text-decoration:none;color:inherit;
+    border-radius:24px;overflow:hidden;background:var(--bg2);
+    box-shadow:0 10px 0 rgba(0,0,0,.35);
+    transition:transform .18s ease, box-shadow .18s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .card:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 16px 0 rgba(0,0,0,.35)}
+  .card:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+  .card:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+
+  .art{flex:1;min-height:0;position:relative;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .c1 .art{background:linear-gradient(180deg,#ffd6ea 0%,#ffb3d4 100%)}
+  .c2 .art{background:linear-gradient(180deg,#bfe9ff 0%,#8fd3ff 100%)}
+  .art svg{display:block;width:100%;height:100%}
+
+  .body{flex:none;padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px}
+  .tag{font-family:'Jua';font-size:13px;letter-spacing:1px;flex:none;
+    padding:3px 10px;border-radius:99px;color:var(--bg)}
+  .c1 .tag{background:var(--pink)} .c2 .tag{background:var(--sky)}
+  h2{font-family:'Jua';font-weight:400;font-size:24px;line-height:1.15}
+  .body p{color:var(--dim);font-size:14px;line-height:1.45}
+  .play{margin-top:4px;font-family:'Jua';font-size:18px;text-align:center;
+    padding:10px;border-radius:14px;color:var(--bg)}
+  .c1 .play{background:var(--mint);box-shadow:0 5px 0 #2aa985}
+  .c2 .play{background:var(--sun);box-shadow:0 5px 0 #b8901a}
+
+  /* jelly hero bounce */
+  .jelly{animation:boing 1.4s infinite ease-in-out;transform-origin:50% 100%}
+  @keyframes boing{0%,100%{transform:scale(1,1)}40%{transform:scale(.94,1.12)}60%{transform:scale(1.06,.92)}}
+  .arrow{animation:up 1.4s infinite ease-in-out}
+  @keyframes up{50%{transform:translateY(-8px)}}
+  .flag{animation:wave 1.6s infinite ease-in-out;transform-origin:0 50%}
+  @keyframes wave{50%{transform:skewY(8deg)}}
+  .cloud{animation:drift 12s infinite linear}
+  @keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+
+  footer{flex:none;text-align:center;margin-top:10px;color:#8f86c9;font-size:12px}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  @media (max-width:640px){.body p{display:none} .head h2{font-size:21px} .play{padding:9px;font-size:17px}}
+  @media (max-height:600px){.sub,.badge{display:none} .body p{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+  <header>
+    <span class="badge">PRESS START</span>
+    <h1>서준이네 오락실</h1>
+    <p class="sub">오늘은 뭐 할래? 하나 골라서 들어가!</p>
+  </header>
+
+  <section class="grid">
+    <a class="card c1" href="https://flossseojun.github.io/Growth-/">
+      <div class="art">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <!-- ruler -->
+          <rect x="222" y="20" width="26" height="180" rx="5" fill="#fff6c2"/>
+          <g stroke="#d3a93a" stroke-width="3">
+            <line x1="222" y1="40" x2="236" y2="40"/><line x1="222" y1="62" x2="232" y2="62"/>
+            <line x1="222" y1="84" x2="236" y2="84"/><line x1="222" y1="106" x2="232" y2="106"/>
+            <line x1="222" y1="128" x2="236" y2="128"/><line x1="222" y1="150" x2="232" y2="150"/>
+            <line x1="222" y1="172" x2="236" y2="172"/>
+          </g>
+          <!-- arrows -->
+          <g class="arrow" fill="#ff4f97">
+            <path d="M60 70 l14 -18 l14 18 h-8 v18 h-12 v-18z"/>
+          </g>
+          <!-- jelly character -->
+          <g class="jelly">
+            <ellipse cx="150" cy="198" rx="62" ry="8" fill="#e8669f" opacity=".35"/>
+            <path d="M92 196 C88 120 112 70 150 70 C188 70 212 120 208 196 Z" fill="#ff7eb6"/>
+            <ellipse cx="128" cy="102" rx="16" ry="10" fill="#fff" opacity=".55" transform="rotate(-25 128 102)"/>
+            <circle cx="132" cy="140" r="7" fill="#3a1a3a"/><circle cx="168" cy="140" r="7" fill="#3a1a3a"/>
+            <circle cx="134" cy="137" r="2.3" fill="#fff"/><circle cx="170" cy="137" r="2.3" fill="#fff"/>
+            <ellipse cx="120" cy="156" rx="9" ry="5" fill="#ff4f97" opacity=".6"/>
+            <ellipse cx="180" cy="156" rx="9" ry="5" fill="#ff4f97" opacity=".6"/>
+            <path d="M140 156 q10 10 20 0" stroke="#3a1a3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="40" y="150" font-family="Jua" font-size="22" fill="#ff4f97">+1cm!</text>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="head"><h2>키 키우기</h2><span class="tag">탭 클리커</span></div>
+        <p>마구 탭해서 키를 쭉쭉 키워 보자. 친구들보다 더 크게 자랄 수 있을까?</p>
+        <div class="play">▶ 키 키우러 가기</div>
+      </div>
+    </a>
+
+    <a class="card c2" href="https://flossseojun.github.io/yangil/">
+      <div class="art">
+        <svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <g class="cloud" fill="#fff" opacity=".9">
+            <ellipse cx="70" cy="40" rx="26" ry="12"/><ellipse cx="88" cy="34" rx="18" ry="12"/>
+            <ellipse cx="230" cy="58" rx="22" ry="10"/><ellipse cx="246" cy="52" rx="14" ry="10"/>
+          </g>
+          <!-- ground -->
+          <rect x="0" y="180" width="300" height="20" fill="#6fd17a"/>
+          <!-- school -->
+          <rect x="60" y="92" width="180" height="88" rx="6" fill="#fff4dc"/>
+          <rect x="120" y="60" width="60" height="40" rx="4" fill="#fff4dc"/>
+          <path d="M112 64 L150 36 L188 64 Z" fill="#ff7a59"/>
+          <circle cx="150" cy="80" r="11" fill="#fff" stroke="#3a2a55" stroke-width="3"/>
+          <path d="M150 80 v-7 M150 80 h5" stroke="#3a2a55" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- flag -->
+          <line x1="150" y1="36" x2="150" y2="10" stroke="#3a2a55" stroke-width="3"/>
+          <path class="flag" d="M150 11 h22 l-5 6 l5 6 h-22z" fill="#ffd23f"/>
+          <!-- windows -->
+          <g fill="#8fd3ff" stroke="#3a2a55" stroke-width="2.5">
+            <rect x="74" y="106" width="26" height="22" rx="3"/><rect x="200" y="106" width="26" height="22" rx="3"/>
+            <rect x="74" y="140" width="26" height="22" rx="3"/><rect x="200" y="140" width="26" height="22" rx="3"/>
+          </g>
+          <rect x="132" y="132" width="36" height="48" rx="4" fill="#7a5bd6"/>
+          <circle cx="160" cy="158" r="2.5" fill="#ffd23f"/>
+          <text x="150" y="122" text-anchor="middle" font-family="Jua" font-size="16" fill="#3a2a55">양일고</text>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="head"><h2>나는 이번생은 양일고다!</h2><span class="tag">학교생활 시뮬</span></div>
+        <p>무작위 능력치로 입학해서 졸업까지. 병맛 사건 잔뜩, 엔딩은 너 하기 나름!</p>
+        <div class="play">▶ 입학하러 가기</div>
+      </div>
+    </a>
+  </section>
+
+  <footer>made by 염서준 · 게임은 계속 추가될 예정!</footer>
+</main>
+<script>
+  const s=document.getElementById('stars');
+  for(let i=0;i<50;i++){
+    const e=document.createElement('i');
+    e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';
+    e.style.animationDelay=(Math.random()*3)+'s';
+    s.appendChild(e);
+  }
+</script>
+</body>
+</html>
