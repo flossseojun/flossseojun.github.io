@@ -41,8 +41,8 @@
     text-shadow:0 5px 0 #ff4f97, 0 10px 24px rgba(255,79,151,.45)}
   .sub{margin-top:6px;color:var(--dim);font-size:15px}
 
-  .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr;gap:18px}
-  @media (max-width:640px){.grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:14px}}
+  .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:18px}
+  @media (max-width:640px){.grid{grid-template-columns:1fr;grid-template-rows:1fr 1fr auto;gap:14px}}
 
   .card{
     display:flex;flex-direction:column;min-height:0;text-decoration:none;color:inherit;
@@ -71,6 +71,17 @@
   .c1 .play{background:var(--mint);box-shadow:0 5px 0 #2aa985}
   .c2 .play{background:var(--sun);box-shadow:0 5px 0 #b8901a}
 
+  /* 발표 자료 (한 줄 띠 카드) */
+  .c3{grid-column:1/-1;flex-direction:row;align-items:stretch;border-radius:22px;
+    box-shadow:0 8px 0 rgba(0,0,0,.35)}
+  .c3 .art{flex:none;width:132px;align-items:center;
+    background:linear-gradient(160deg,#ddf8ef 0%,#a6ecd8 100%)}
+  .c3 .body{flex:1;min-width:0;justify-content:center;padding:12px 8px 12px 16px}
+  .c3 .tag{background:var(--mint)}
+  .c3 h2{font-size:22px}
+  .c3 .play{flex:none;align-self:center;margin:0 16px;padding:11px 16px;white-space:nowrap;
+    background:var(--pink);box-shadow:0 5px 0 #c9447f}
+
   /* jelly hero bounce */
   .jelly{animation:boing 1.4s infinite ease-in-out;transform-origin:50% 100%}
   @keyframes boing{0%,100%{transform:scale(1,1)}40%{transform:scale(.94,1.12)}60%{transform:scale(1.06,.92)}}
@@ -83,7 +94,13 @@
 
   footer{flex:none;text-align:center;margin-top:10px;color:#8f86c9;font-size:12px}
   .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  @media (max-width:640px){.body p{display:none} .head h2{font-size:21px} .play{padding:9px;font-size:17px}}
+  @media (max-width:640px){.body p{display:none} .head h2{font-size:21px} .play{padding:9px;font-size:17px}
+    .c3{flex-direction:column;align-items:stretch;min-height:0;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+    .c3 .art{display:none}
+    .c3 .body{padding:12px 14px 8px}
+    .c3 .tag{display:none}
+    .c3 h2{font-size:18px;line-height:1.2}
+    .c3 .play{align-self:stretch;margin:0 14px 12px;padding:9px;font-size:15px;box-shadow:0 4px 0 #c9447f}}
   @media (max-height:600px){.sub,.badge{display:none} .body p{display:none}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -167,6 +184,45 @@
         <p>무작위 능력치로 입학해서 졸업까지. 병맛 사건 잔뜩, 엔딩은 너 하기 나름!</p>
         <div class="play">▶ 입학하러 가기</div>
       </div>
+    </a>
+
+    <a class="card c3" href="regen-cooling/">
+      <div class="art">
+        <svg viewBox="0 0 132 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <!-- sun -->
+          <circle cx="30" cy="26" r="12" fill="#ffd23f"/>
+          <g stroke="#ffb347" stroke-width="3" stroke-linecap="round">
+            <line x1="30" y1="7" x2="30" y2="3"/>
+            <line x1="45" y1="11" x2="48" y2="8"/>
+            <line x1="49" y1="26" x2="53" y2="26"/>
+            <line x1="15" y1="11" x2="12" y2="8"/>
+            <line x1="11" y1="26" x2="7" y2="26"/>
+          </g>
+          <!-- rising heat -->
+          <g class="arrow" stroke="#ff9f6b" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M56 57 q7 -7 0 -15"/>
+            <path d="M78 57 q7 -7 0 -15"/>
+          </g>
+          <!-- pavement block -->
+          <ellipse cx="66" cy="108" rx="52" ry="5" fill="rgba(27,22,64,.12)"/>
+          <rect x="14" y="62" width="104" height="40" rx="7" fill="#f6f1e4" stroke="#c9bfa6" stroke-width="2"/>
+          <g stroke="#ded4bf" stroke-width="2">
+            <line x1="40" y1="63" x2="40" y2="101"/>
+            <line x1="66" y1="63" x2="66" y2="101"/>
+            <line x1="92" y1="63" x2="92" y2="101"/>
+          </g>
+          <!-- copper tube + coolant flow -->
+          <path d="M22 72 H96 a7 7 0 0 1 0 14 H22" fill="none" stroke="#b9602c" stroke-width="6" stroke-linecap="round"/>
+          <path d="M22 72 H96 a7 7 0 0 1 0 14 H22" fill="none" stroke="#e3986a" stroke-width="2" stroke-linecap="round"/>
+          <path d="M44 72 l7 -4.5 v9 z" fill="#6ec8ff"/>
+          <path d="M70 72 l7 -4.5 v9 z" fill="#6ec8ff"/>
+        </svg>
+      </div>
+      <div class="body">
+        <div class="head"><h2>재생냉각 보도블럭 발표</h2><span class="tag">과학과제연구 발표</span></div>
+        <p>로켓 재생냉각 원리를 구리관 실험으로 확인하고, 모듈형 열교환 구조를 보도블럭에 얹은 연구 발표. 슬라이드마다 발표자와 대본까지.</p>
+      </div>
+      <div class="play">▶ 발표 보러 가기</div>
     </a>
   </section>
 
