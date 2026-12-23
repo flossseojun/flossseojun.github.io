@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로마자 표기 연습</title>
+<meta name="description" content="국어의 로마자 표기법 연습 퀴즈. 파란 도로 표지판에 급식 메뉴, 음식 이름, 지명이 나오면 로마자를 입력하고 바로 채점과 규칙 해설을 받는다. 자음 동화, 구개음화, 된소리되기, 붙임표 등 규칙별로 골라 풀고 틀린 낱말만 다시 풀 수 있다. Korean romanization quiz, flashcard drill.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Overpass:wght@600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15181b);--ink:light-dark(#16191c,#f1f3f2);--mute:light-dark(#565d63,#a9b0b5);--line:light-dark(#d5d9db,#363c41);--panel:light-dark(#f1f2f0,#20252a);--blue:light-dark(#0a55b0,#0b4f9f);--link:light-dark(#0a55b0,#8dbdf5);--green:#00704a;--red:light-dark(#b8261b,#a92a20);--redtx:light-dark(#b8261b,#ff9a8f);--sky1:light-dark(#a9d6f2,#0c1c30);--sky2:light-dark(#e4f3fb,#1d3348);--steel:light-dark(#8d979e,#59636b);--steel2:light-dark(#6d777e,#3f484f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 Overpass,"Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:20px;font-weight:800;line-height:1.3}
+.w{max-width:760px;margin-inline:auto;padding-inline:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{background:linear-gradient(var(--sky1),var(--sky2));padding-bottom:22px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 10px}
+.top h1{font-size:18px;font-weight:800;line-height:1.3}
+.top p{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.beam{height:14px;background:linear-gradient(var(--steel),var(--steel2))}
+.hang{display:flex;justify-content:space-around;height:12px}
+.hang i{width:16px;background:var(--steel2)}
+.sign{--c:var(--blue);background:var(--c);color:#fff;border-radius:16px;padding:6px;transition:background .18s;box-shadow:0 5px 0 rgb(0 0 0/.22)}
+.sign.ok{--c:var(--green)}.sign.no{--c:var(--red)}
+.face{border:3px solid #fff;border-radius:11px;padding:14px 14px 16px;text-align:center;display:grid;gap:8px}
+.word{font-size:clamp(44px,14.5vw,88px);font-weight:800;line-height:1.12;letter-spacing:-.01em}
+.word.sm{font-size:clamp(34px,9.5vw,60px)}
+.pron{min-height:26px;font-weight:700;font-size:17px;line-height:26px}
+#ans{width:100%;min-height:54px;border:0;border-bottom:3px solid #fff;border-radius:6px 6px 0 0;background:rgb(255 255 255/.15);color:#fff;text-align:center;font-size:clamp(24px,7vw,36px);font-weight:700;line-height:1.2;padding:8px 6px 4px}
+#ans::placeholder{color:rgb(255 255 255/.72);font-size:17px;font-weight:600}
+.right{font-size:clamp(28px,8.4vw,46px);font-weight:800;line-height:1.2}
+.mine{font-size:17px;font-weight:600}.mine mark{background:#fff;color:#8f1b12;border-radius:3px;padding:0 2px}
+#go{min-height:50px;border:0;border-radius:9px;background:#fff;color:var(--c);font-weight:800;font-size:18px;width:100%;margin-top:4px}
+.help{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:18px}
+.help button{min-height:44px;padding:6px 16px;border-radius:9px;border:0;background:var(--bg);color:var(--ink);font-weight:700}
+</style>
+<main>
+<section class="scene">
+  <div class="w top"><h1>로마자 표기 연습</h1><p id="prog" aria-live="polite"></p></div>
+  <div class="beam"></div>
+  <div class="w">
+    <div class="hang"><i></i><i></i></div>
+    <form class="sign" id="sign" autocomplete="off">
+      <div class="face">
+        <div class="word" id="word" lang="ko"></div>
+        <div class="pron" id="pron"></div>
+        <input id="ans" name="ans" type="text" lang="en" aria-label="로마자 표기 입력" placeholder="로마자로 적어 보세요" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" maxlength="40">
+        <div class="right" id="right" lang="en" hidden></div>
+        <div class="mine" id="mine" hidden></div>
+        <button id="go" type="submit">확인</button>
+      </div>
+    </form>
+    <div class="help" id="help">
+      <button type="button" id="hint">발음 힌트</button>
+      <button type="button" id="say" hidden>소리 듣기</button>
+      <button type="button" id="skip">모르겠어요</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.fb{padding-block:24px 4px;display:grid;gap:16px}
+.fb .why{font-weight:700;font-size:17px}
+.syl{display:flex;flex-wrap:wrap;gap:6px}
+.syl span{display:grid;justify-items:center;background:var(--panel);border-radius:9px;padding:8px 13px 7px;line-height:1.25}
+.syl b{font-size:22px;font-weight:800}.syl em{font-style:normal;font-weight:700;color:var(--link);font-size:17px}
+.syl i{align-self:center;font-style:normal;font-weight:800;font-size:22px;color:var(--mute)}
+.rule h3{font-size:17px;font-weight:800;line-height:1.4}.rule small{font-size:14px;font-weight:500;color:var(--mute);margin-left:6px}
+.res{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.res b{font-size:18px;font-weight:800}.res .a{font-size:18px;font-weight:700;color:var(--link)}.res small{font-size:14px;color:var(--mute)}
+</style>
+<section class="w fb" id="fb" aria-live="polite" hidden></section>
+
+<style>
+.set{padding-block:28px 8px;display:grid;gap:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:9px;border:1.5px solid var(--line);background:none;font-weight:700}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips button:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--blue);margin:0}
+</style>
+<section class="w set">
+  <h2>연습할 낱말</h2>
+  <div class="chips" id="kind" role="group" aria-label="낱말 종류"></div>
+  <h2>연습할 규칙</h2>
+  <div class="chips" id="cats"></div>
+  <div class="row">
+    <div class="chips" id="nums" role="group" aria-label="문제 수"></div>
+    <label class="chk"><input type="checkbox" id="strict">첫 글자 대문자까지 채점</label>
+  </div>
+</section>
+
+<style>
+details{margin-block:22px 0;border-top:2px solid var(--ink);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:20px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"펼치기";font-size:15px;color:var(--link)}details[open] summary::after{content:"접기"}
+details h3{font-size:16px;font-weight:800;margin:16px 0 8px}
+.tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.tb span{background:var(--panel);border-radius:8px;padding:7px 4px 6px;text-align:center;line-height:1.3}
+.tb b{display:block;font-size:18px;font-weight:800}.tb em{font-style:normal;font-weight:700;color:var(--link)}
+.foot{color:var(--mute);font-size:14px;padding-block:22px 40px}
+</style>
+<section class="w">
+  <details id="chart"><summary>자모 표기표</summary>
+    <h3>모음</h3><div class="tb" id="tv"></div>
+    <h3>자음</h3><div class="tb" id="tc"></div>
+  </details>
+  <p class="foot">국어의 로마자 표기법(문화체육관광부 고시 제2014-42호)에 실린 보기와, 같은 규칙을 적용한 음식 이름 등 다른 낱말을 섞어 냈습니다. 급식 메뉴 가운데 외래어와 상품 이름은 뺐습니다. 메뉴판이나 상표에는 이와 다르게 적힌 경우도 있습니다. 틀린 낱말은 이 기기의 브라우저에만 저장됩니다.</p>
+</section>
+</main>
+
+<script>
+{
+/* 낱말|발음|정답|규칙(f 음식, b 급식)|허용 표기(쉼표)|소리 나눔 */
+const RAW=`
+순댓국|순댇꾹|sundaetguk|tfb
+우거짓국|우거짇꾹|ugeojitguk|tfb
+고기짬뽕국|고기짬뽕꾹|gogijjamppongguk|tcfb
+근대된장국|근대된장꾹|geundaedoenjangguk|tvfb
+쇠고기미역국|쇠고기미역꾹|soegogimiyeokguk|tvfb
+꼬치어묵국|꼬치어묵꾹|kkochieomukguk|tcfb
+감자옹심이|감자옹시미|gamjaongsimi|kfb
+낙지수제비|낙찌수제비|nakjisujebi|tfb
+기장||gijang|kfb
+귀리밥||gwiribap|lvfb
+현미밥||hyeonmibap|vkfb
+흑미밥|흥미밥|heungmibap|nfb
+차조밥||chajobap|kfb
+흰쌀밥|힌쌀밥|huinssalbap|ucfb||흰쌀밥
+덮밥|덥빱|deopbap|tkfb
+참치비빔밥|참치비빔빱|chamchibibimbap|tfb
+게살볶음밥|게살보끔밥|gesalbokkeumbap|clfb
+나박김치|나박낌치|nabakgimchi|tfb|nabakkimchi,nabak-kimchi
+총각김치|총각낌치|chonggakgimchi|tfb|chonggakkimchi,chonggak-kimchi
+포기김치||pogigimchi|kfb|pogikimchi,pogi-kimchi
+보쌈김치||bossamgimchi|cfb|bossamkimchi,bossam-kimchi
+배추겉절이|배추걷쩌리|baechugeotjeori|tlfb
+무생채||musaengchae|vfb
+미나리||minari|lfb
+골뱅이무침||golbaengimuchim|lvfb
+도토리묵무침|도토리뭉무침|dotorimungmuchim|nlfb
+참나물무침||chamnamulmuchim|lfb
+아삭이고추|아사기고추|asagigochu|kfb
+깻잎찜|깬닙찜|kkaennipjjim|ancfb
+파래자반||paraejaban|lkfb
+고기완자전||gogiwanjajeon|kvfb
+감자전||gamjajeon|kvfb
+배추전||baechujeon|vkfb
+동그랑땡||donggeurangttaeng|clfb
+감자튀김||gamjatwigim|vkfb
+가자미구이||gajamigui|vkfb
+코다리구이||kodarigui|lvfb
+닭꼬치|닥꼬치|dakkkochi|cpfb|dak-kkochi
+돈수육||donsuyuk|kfb
+계란장조림||gyeranjangjorim|lvfb
+배추쌈||baechussam|cvfb
+상추쌈||sangchussam|cfb
+꼬막||kkomak|ckfb
+쇠고기||soegogi|vkfb
+돼지고기||dwaejigogi|vkfb
+닭고기|닥꼬기|dakgogi|tfb
+오리고기||origogi|lkfb
+꽃게|꼳께|kkotge|tcfb
+낙지|낙찌|nakji|tfb
+갈치||galchi|lfb
+고등어||godeungeo|vfb
+참조기||chamjogi|kfb
+굴||gul|lfb
+홍합||honghap|kfb
+새우||saeu|vpfb|sae-u
+고춧가루|고춛까루|gochutgaru|tlfb
+간장||ganjang|kfb
+두부||dubu|kfb
+유부||yubu|vkfb
+들깨||deulkkae|clfb
+땅콩||ttangkong|cfb
+메밀||memil|lvfb
+배추||baechu|vfb
+단호박||danhobak|kfb
+단무지||danmuji|kfb
+당면||dangmyeon|vfb
+단감||dangam|kfb
+포도||podo|kfb
+감귤||gamgyul|lvfb
+복숭아|복쑹아|boksunga|tpfb|boksung-a
+고구마말랭이||gogumamallaengi|lvfb
+꽈배기||kkwabaegi|cvfb
+호빵||hoppang|cfb
+단팥빵|단팓빵|danpatppang|ckfb
+야채찐빵||yachaejjinppang|cvfb
+전병||jeonbyeong|vfb
+양갱||yanggaeng|vfb
+교자만두||gyojamandu|vkfb
+김치||gimchi|kf|kimchi
+김밥|김빱|gimbap|tkf
+볶음밥|보끔밥|bokkeumbap|cf
+보리밥||boribap|lkfb
+오곡밥|오곡빱|ogokbap|tkf
+돌솥비빔밥|돌솓삐빔빱|dolsotbibimbap|tlf
+삼계탕||samgyetang|vkf
+갈비탕||galbitang|lkfb
+곰탕||gomtang|kf
+육개장|육깨장|yukgaejang|tkfb
+감자탕||gamjatang|kf
+매운탕||maeuntang|vf
+꽃게탕|꼳께탕|kkotgetang|ctf
+된장찌개||doenjangjjigae|cvf
+순두부찌개||sundubujjigae|ckfb
+부대찌개||budaejjigae|cvf
+떡국|떡꾹|tteokguk|tcf
+미역국|미역꾹|miyeokguk|tvf
+콩나물국|콩나물꾹|kongnamulguk|tlfb
+해장국|해장꾹|haejangguk|tf
+칼국수|칼국쑤|kalguksu|tlf
+콩국수|콩국쑤|kongguksu|tf
+막국수|막꾹쑤|makguksu|tf
+수제비||sujebi|kf
+물냉면|물랭면|mullaengmyeon|nlf
+비빔냉면||bibimnaengmyeon|vkf
+라면||ramyeon|lvf
+짜장면||jjajangmyeon|cvf
+짬뽕||jjamppong|cfb
+탕수육||tangsuyuk|kf
+신선로|신설로|sinseollo|nlf
+콩나물||kongnamul|lf
+열무||yeolmu|lvf
+도토리묵||dotorimuk|lkf
+탕평채||tangpyeongchae|vf
+겉절이|걷쩌리|geotjeori|tlfb
+깍두기|깍뚜기|kkakdugi|tcfb
+동치미||dongchimi|kf
+오이소박이|오이소바기|oisobagi|kf
+젓갈|젇깔|jeotgal|tlf
+고추장||gochujang|kf
+된장||doenjang|vf
+쌈장||ssamjang|cfb
+게장||gejang|vf
+파전||pajeon|vf
+해물파전||haemulpajeon|lvf
+빈대떡||bindaetteok|cvf
+닭갈비|닥깔비|dakgalbi|tlfb
+닭강정|닥깡정|dakgangjeong|tf
+닭볶음탕|닥뽀끔탕|dakbokkeumtang|tcf
+찜닭|찜닥|jjimdak|ckf
+갈비찜||galbijjim|clf
+떡갈비|떡깔비|tteokgalbi|tclf
+생선구이||saengseongui|pf|saengseon-gui
+족발|족빨|jokbal|tlf
+보쌈||bossam|cf
+삼겹살|삼겹쌀|samgyeopsal|tkf
+목살|목쌀|moksal|tlf
+제육볶음|제육뽀끔|jeyukbokkeum|tcf
+오징어볶음|오징어보끔|ojingeobokkeum|cvf
+낙지볶음|낙찌보끔|nakjibokkeum|tcf
+육회|유쾨|yukhoe|Hvf
+식혜|시켸|sikhye|Hvf
+순대||sundae|vf
+곱창||gopchang|kf
+튀김||twigim|vf
+계란말이|계란마리|gyeranmari|lf
+달걀찜||dalgyaljjim|clf
+전복죽|전복쭉|jeonbokjuk|tf
+호박죽|호박쭉|hobakjuk|tf
+팥죽|팓쭉|patjuk|tkf
+팥빙수|팓삥수|patbingsu|tkf
+호떡||hotteok|cfb
+꿀떡||kkultteok|clf
+시루떡||sirutteok|lcfb
+찹쌀떡||chapssaltteok|ckf
+백설기|백썰기|baekseolgi|tlfb
+송편||songpyeon|vf
+인절미||injeolmi|lvf
+약과|약꽈|yakgwa|tf
+약밥|약빱|yakbap|tkf
+한과||hangwa|kf
+수정과||sujeonggwa|vf
+붕어빵||bungeoppang|cvf
+누룽지||nurungji|lf
+막걸리|막껄리|makgeolli|tlf
+콩엿|콩녇|kongnyeot|af
+호박엿|호방녇|hobangnyeot|anf
+물엿|물렫|mullyeot|alf
+밥물|밤물|bammul|nf
+녹말|농말|nongmal|nf
+곡물|공물|gongmul|nf
+구미||Gumi|k
+영동||Yeongdong|kv
+백암|배감|Baegam|k
+옥천||Okcheon|kv
+합덕|합떡|Hapdeok|kt
+호법||Hobeop|kv
+월곶|월곧|Wolgot|kl
+벚꽃|벋꼳|beotkkot|kc
+한밭|한받|Hanbat|k
+구리||Guri|l
+설악|서락|Seorak|lv
+칠곡||Chilgok|lk
+임실||Imsil|l
+울릉||Ulleung|lv
+대관령|대괄령|Daegwallyeong|ln
+광희문|광히문|Gwanghuimun|u||광희문
+여의도|여이도|Yeouido|uv||여의도
+부산||Busan|k
+세종||Sejong|v
+서울||Seoul|v
+제주||Jeju|v
+전주||Jeonju|v
+김포||Gimpo|k
+대구||Daegu|kv
+태백||Taebaek|kv
+춘천||Chuncheon|v
+원주||Wonju|v
+목포||Mokpo|k
+떡||tteok|cvf
+불고기||bulgogi|lkfb
+갈비||galbi|lkf
+잡채||japchae|kvfb
+한복||hanbok|k
+설렁탕||seolleongtang|lvf
+냉면||naengmyeon|vf
+떡볶이|떡뽀끼|tteokbokki|ctfb
+백마|뱅마|Baengma|n
+신문로|신문노|Sinmunno|n
+종로|종노|Jongno|n
+왕십리|왕심니|Wangsimni|n
+별내|별래|Byeollae|nl
+신라|실라|Silla|nl
+강릉|강능|Gangneung|n
+한라산|할라산|Hallasan|nls
+선릉|설릉|Seolleung|nls
+청량리|청냥니|Cheongnyangni|n
+국물|궁물|gungmul|nf
+난로|날로|nallo|nl
+칼날|칼랄|kallal|nl
+설날|설랄|seollal|nl
+담력|담녁|damnyeok|n
+협력|혐녁|hyeomnyeok|n
+대통령|대통녕|daetongnyeong|n
+앞문|암문|ammun|n
+학여울|항녀울|Hangnyeoul|an
+알약|알략|allyak|al
+물약|물략|mullyak|al
+솔잎|솔립|sollip|alf
+꽃잎|꼰닙|kkonnip|an
+깻잎|깬닙|kkaennip|ancf
+담요|담뇨|damnyo|a
+맨입|맨닙|maennip|a
+한여름|한녀름|hannyeoreum|a
+색연필|생년필|saengnyeonpil|an
+식용유|시굥뉴|sigyongnyu|af
+해돋이|해도지|haedoji|g
+같이|가치|gachi|g
+굳히다|구치다|guchida|g
+맏이|마지|maji|g
+미닫이|미다지|midaji|g
+굳이|구지|guji|g
+붙이다|부치다|buchida|g
+닫히다|다치다|dachida|g
+좋고|조코|joko|h
+놓다|노타|nota|h
+잡혀|자펴|japyeo|h
+낳지|나치|nachi|h
+먹히다|머키다|meokida|h
+쌓다|싸타|ssata|hc
+묵호|무코|Mukho|H
+집현전|지편전|Jiphyeonjeon|H
+북한산|부칸산|Bukhansan|Hs
+국화|구콰|gukhwa|H
+입학|이팍|iphak|H
+축하|추카|chukha|H
+백합|배캅|baekhap|H
+맏형|마텽|mathyeong|H
+압구정|압꾸정|Apgujeong|t
+낙동강|낙똥강|Nakdonggang|ts
+죽변|죽뼌|Jukbyeon|t
+낙성대|낙썽대|Nakseongdae|t
+합정|합쩡|Hapjeong|t
+팔당|팔땅|Paldang|t
+샛별|샏뼐|saetbyeol|t
+울산|울싼|Ulsan|t
+비빔밥|비빔빱|bibimbap|tf
+국밥|국빱|gukbap|tf
+옥수수|옥쑤수|oksusu|tf
+중앙||Jungang|p|Jung-ang
+반구대||Bangudae|p|Ban-gudae
+세운||Seun|p|Se-un
+해운대||Haeundae|p|Hae-undae
+민용하||Min Yongha|m|Min Yong-ha|민 용하
+송나리||Song Nari|m|Song Na-ri|송 나리
+한복남|한봉남|Han Boknam|m|Han Bok-nam|한 복남
+홍빛나|홍빈나|Hong Bitna|m|Hong Bit-na|홍 빋나
+충청북도|충청북또|Chungcheongbuk-do|dt||충청북-도
+제주도||Jeju-do|d||제주-도
+전라도|절라도|Jeolla-do|dn||절라-도
+의정부시||Uijeongbu-si|du|Uijeongbu|의정부-시
+양주군||Yangju-gun|d|Yangju|양주-군
+청주시||Cheongju-si|d|Cheongju|청주-시
+도봉구||Dobong-gu|d||도봉-구
+신창읍||Sinchang-eup|d|Sinchang|신창-읍
+삼죽면|삼중면|Samjuk-myeon|d||삼죽-면
+인왕리|이놩니|Inwang-ri|d||인왕-리
+당산동||Dangsan-dong|d||당산-동
+봉천 1동|봉천일똥|Bongcheon 1(il)-dong|d|Bongcheon 1-dong|봉천 1-동
+종로 2가|종노이가|Jongno 2(i)-ga|dn|Jongno 2-ga|종노 2-가
+남산||Namsan|s
+속리산|송니산|Songnisan|sn
+금강||Geumgang|s
+독도|독또|Dokdo|st
+경복궁|경복꿍|Gyeongbokgung|st
+무량수전||Muryangsujeon|sl
+연화교||Yeonhwagyo|s
+극락전|긍낙쩐|Geungnakjeon|snt
+안압지|아납찌|Anapji|st
+남한산성||Namhansanseong|s
+화랑대||Hwarangdae|sl
+불국사|불국싸|Bulguksa|st
+현충사||Hyeonchungsa|s
+독립문|동님문|Dongnimmun|sn
+오죽헌|오주컨|Ojukheon|sH
+촉석루|촉썽누|Chokseongnu|snt
+종묘||Jongmyo|s
+다보탑||Dabotap|s`;
+const RULE={
+k:['ㄱ, ㄷ, ㅂ 적기','제2장 제2항 붙임 1','모음 앞에서는 g, d, b로, 자음 앞이나 낱말 끝에서는 k, t, p로 적어요.'],
+l:['ㄹ 적기','제2장 제2항 붙임 2','모음 앞에서는 r, 자음 앞이나 낱말 끝에서는 l(엘)로 적고, ㄹㄹ은 ll로 적어요.'],
+v:['모음 적기','제2장 제1항','ㅓ는 eo, ㅡ는 eu, ㅐ는 ae, ㅔ는 e, ㅕ는 yeo로 적어요.'],
+u:['ㅢ 적기','제2장 제1항 붙임 1','ㅣ로 소리 나더라도 언제나 ui로 적어요.'],
+c:['된소리 글자','제2장 제2항','글자 자체가 ㄲ, ㄸ, ㅃ, ㅆ, ㅉ이면 kk, tt, pp, ss, jj로 적어요.'],
+n:['자음 동화','제3장 제1항 1','비음화나 유음화가 일어나면 바뀐 소리대로 적어요.'],
+a:['ㄴ, ㄹ 덧남','제3장 제1항 2','ㄴ이나 ㄹ이 덧나면 덧난 소리까지 적어요.'],
+g:['구개음화','제3장 제1항 3','ㄷ, ㅌ이 ㅈ, ㅊ으로 바뀌면 j, ch로 적어요.'],
+h:['거센소리되기','제3장 제1항 4','ㄱ, ㄷ, ㅂ, ㅈ이 ㅎ과 합쳐져 거센소리가 되면 k, t, p, ch로 적어요.'],
+H:['체언 속 ㅎ','제3장 제1항 4 다만','체언에서 ㄱ, ㄷ, ㅂ 뒤에 ㅎ이 오면, 거센소리로 나더라도 h를 밝혀 적어요.'],
+t:['된소리되기','제3장 제1항 붙임','소리가 된소리로 바뀌어도 표기에는 반영하지 않아요.'],
+p:['헷갈릴 때 쓰는 붙임표','제3장 제2항','읽을 때 헷갈릴 수 있으면 음절 사이에 붙임표를 쓸 수 있어요. 안 써도 맞아요.'],
+m:['인명','제3장 제4항','성과 이름은 띄어 쓰고 이름은 붙여 써요. 이름 음절 사이의 붙임표는 써도 돼요. 이름 안에서 일어나는 소리 변화는 적지 않아요.'],
+d:['행정 구역 단위','제3장 제5항','도, 시, 군, 구, 읍, 면, 리, 동, 가 앞에 붙임표를 넣고, 붙임표 앞뒤의 소리 변화는 적지 않아요. 시, 군, 읍은 생략할 수 있어요.'],
+s:['자연물, 문화재, 건축물','제3장 제6항','산, 강, 궁, 문 같은 말도 붙임표 없이 붙여 써요.']};
+const KIM='김치는 공식 영어 표기인 kimchi로도 써요. 규칙을 그대로 적용하면 gimchi예요.';
+const NOTE={총각김치:KIM,나박김치:KIM,포기김치:KIM,보쌈김치:KIM,순댓국:'급식표에는 순대국으로 나와요. 한글 맞춤법으로는 사이시옷을 넣은 순댓국이 맞아요.',우거짓국:'급식표에는 우거지국으로 나와요. 한글 맞춤법으로는 사이시옷을 넣은 우거짓국이 맞아요.',닭꼬치:'받침 ㄱ의 k 뒤에 ㄲ의 kk가 이어져서 k가 세 번 나와요.',김치:'kimchi는 공식 영어 표기로 널리 쓰여요. 로마자 표기법 규칙을 그대로 적용하면 gimchi예요.'};
+const CATS=[['base','기본 자모','kluvc'],['n','자음 동화','n'],['a','ㄴ, ㄹ 덧남','a'],['g','구개음화','g'],['h','ㅎ과 거센소리','hH'],['t','된소리되기','t'],['p','붙임표, 인명, 행정 구역','pmd'],['s','자연물, 문화재','s']];
+const CHO='g kk n d tt r m b pp s ss _ j jj ch k t p h'.split(' ').map(x=>x==='_'?'':x),
+VOW='a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i'.split(' '),
+JON='_ k k k n n n t l k m l l l p l m p p t t ng t t k t p t'.split(' ').map(x=>x==='_'?'':x),
+LINK={1:0,2:1,4:2,7:3,8:5,16:6,17:7,19:9,20:10,22:12,23:14,24:15,25:16,26:17},LAX={1:0,4:3,8:7,10:9,13:12};
+const dec=c=>{const n=c.charCodeAt(0)-44032;return n<0||n>11171?null:[n/588|0,(n%588)/28|0,n%28]};
+const com=([a,b,c])=>String.fromCharCode(44032+a*588+b*28+c);
+/* 소리 나는 대로 적은 한글 → [음절, 로마자] */
+const rom=s=>{let pl=false;return [...s].map(ch=>{const d=dec(ch);if(!d){pl=false;return [ch,ch]}
+  const o=d[0]===5&&pl?'l':CHO[d[0]],j=JON[d[2]];pl=j==='l';return [ch,o+VOW[d[1]]+j]})};
+const R=s=>rom(s).map(x=>x[1]).join('');
+/* 된소리되기로 생긴 된소리를 예사소리로 되돌림 */
+const lax=(p,w)=>[...p].map((ch,i)=>{const a=dec(ch),b=w[i]&&dec(w[i]);return a&&b&&a[0] in LAX&&!(b[0] in LAX)&&!(i&&dec(w[i-1])?.[2] in {2:1,20:1})?com([LAX[a[0]],a[1],a[2]]):ch}).join('');
+const link=w=>{const a=[...w].map(dec);if(a.some(x=>!x))return w;for(let i=0;i<a.length-1;i++)if(a[i+1][0]===11&&a[i][2] in LINK){a[i+1][0]=LINK[a[i][2]];a[i][2]=0}return a.map(com).join('')};
+const W=RAW.trim().split('\n').map(l=>{const [w,p,a,t,alt,r]=l.split('|');return{w,p:p||w,a,t,alt:alt?alt.split(','):[],r:r||(t.includes('H')?w:lax(p||w,w))}});
+const BY=Object.fromEntries(W.map(x=>[x.w,x]));
+
+const bare=s=>s.toLowerCase().replace(/[\s\-().\d]/g,'');
+const gk=s=>s.replace(/g/g,'k').replace(/d/g,'t').replace(/b/g,'p'),rl=s=>s.replace(/ll|rl|lr|rr|l/g,'r'),
+vw=s=>s.replace(/[aeiouyw]+/g,'V'),one=s=>s.replace(/(kk|tt|pp|ss|jj|gg|dd|bb)/g,m=>m[0]);
+const norm=s=>s.normalize('NFC').trim().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s+/g,' ').replace(/\s*-\s*/g,'-');
+const grade=(inp,x,strict)=>{const s=norm(inp),all=[x.a,...x.alt];
+  if(all.includes(s))return{ok:true};
+  const hit=all.find(a=>a.toLowerCase()===s.toLowerCase());
+  if(hit){const proper=/[A-Z]/.test(x.a);if(!proper)return{ok:true};return{ok:!strict,why:`철자는 맞았어요. 고유 명사는 첫 글자를 대문자로 적어요: ${hit}`}}
+  return{ok:false,why:why(s,x)}};
+const why=(s,x)=>{const i=bare(s),a=bare(x.a),T=c=>x.t.includes(c);if(!i)return'';
+  if(i===a)return T('m')?'성과 이름은 띄어 쓰고, 이름은 붙여 써요.':T('d')?'행정 구역 단위 앞에만 붙임표(-)를 넣어요.':T('s')?'자연물, 문화재, 건축물 이름은 붙임표 없이 붙여 써요.':'붙임표나 띄어쓰기가 필요 없는 낱말이에요.';
+  if(T('H')&&i===R(x.p))return'체언이라 거센소리로 바꾸지 않고 h를 밝혀 적어야 해요.';
+  if((T('t')||T('d')||T('m'))&&i===bare(R(x.p)))return T('m')?'이름 안에서 일어나는 소리 변화는 적지 않아요.':T('t')?'된소리되기는 표기에 반영하지 않아요.':'붙임표 앞뒤에서 일어나는 소리 변화는 적지 않아요.';
+  if([...x.w].some(c=>dec(c)?.[2]===19)&&i===a.replace(/t(?=[gb])/,''))return'받침 ㅅ은 [ㄷ]으로 소리 나서 t로 적어요. 고시 보기의 샛별도 saetbyeol이에요.';
+  if(T('u')&&i===bare(R(x.p)))return'ㅢ는 ㅣ로 소리 나더라도 ui로 적어요.';
+  if(gk(i)===gk(a))return RULE.k[2].replace('모음','ㄱ, ㄷ, ㅂ은 모음');
+  if(rl(i)===rl(a))return RULE.l[2].replace('모음','ㄹ은 모음');
+  const f=s=>rl(gk(s)),raw=[R(x.w),R(link(x.w))];
+  const hj=[...x.w].map(c=>{const d=dec(c);return d?CHO[d[0]]+VOW[d[1]]+(d[2]===27?'h':JON[d[2]]):''}).join('');raw.push(hj);
+  if(x.p!==x.w&&raw.some(r=>f(bare(r))===f(i)))return`글자를 그대로 옮겼어요. 소리 나는 대로 적어야 해요. 발음은 [${x.p}]`;
+  if(i.replace(/sh/g,'s')===a)return'ㅅ은 뒤에 어떤 모음이 와도 s로 적어요.';
+  if(one(i)===one(a))return T('c')?RULE.c[2]:'겹쳐 적은 자음을 다시 확인해 보세요.';
+  if(vw(i)===vw(a)){const v=[...new Set([...x.r].map(dec).filter(Boolean).map(d=>d[1]))];return'자음은 맞았고 모음이 달라요. 이 낱말의 모음: '+v.map(n=>JV[n]+' '+VOW[n]).join(', ')}
+  return''};
+const JV='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+self.__romaja={W,R,rom,bare,grade,why,BY};
+
+if(typeof document!=='undefined'){
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='romaja.v1';let P={wrong:{},cats:[],n:10,strict:false,deck:'b'};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+let S={q:[],i:0,log:[],st:'ask',hint:false};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const wrongs=()=>Object.keys(P.wrong).filter(w=>BY[w]);
+const deck=()=>W.filter(x=>x.t.includes(P.deck));
+const trim=()=>{P.cats=P.cats.filter(k=>{if(k==='wrong')return true;const c=CATS.find(c=>c[0]===k);return c&&deck().some(x=>[...x.t].some(t=>c[2].includes(t)))})};trim();
+const pool=()=>{if(P.cats[0]==='wrong'){const w=wrongs();if(w.length)return w;P.cats=[]}
+  const D=deck();if(!P.cats.length)return D.map(x=>x.w);const t=CATS.filter(c=>P.cats.includes(c[0])).map(c=>c[2]).join('');return D.filter(x=>[...x.t].some(c=>t.includes(c))).map(x=>x.w)};
+const begin=list=>{const q=shuf(list||pool());S={q:list?q:P.n?q.slice(0,P.n):q,i:0,log:[],st:'ask',hint:false,k:P.deck};$('ans').value='';draw()};
+const fine=matchMedia('(pointer:fine)').matches;
+
+/* 내가 쓴 답에서 정답과 어긋난 글자 표시 */
+const diff=(u,a)=>{const x=u.toLowerCase(),y=a.toLowerCase(),L=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
+  for(let i=x.length-1;i>=0;i--)for(let j=y.length-1;j>=0;j--)L[i][j]=x[i]===y[j]?1+L[i+1][j+1]:Math.max(L[i+1][j],L[i][j+1]);
+  let i=0,j=0,o='';while(i<x.length){if(j<y.length&&x[i]===y[j]){o+=esc(u[i]);i++;j++}else if(j<y.length&&L[i][j+1]>=L[i+1][j])j++;else{o+=`<mark>${esc(u[i])}</mark>`;i++}}return o};
+const syl=x=>/\d/.test(x.r)?'':'<div class="syl">'+rom(x.r).map(([h,l])=>h==='-'?'<i>-</i>':h===' '?'<i>&nbsp;</i>':`<span><b>${h}</b><em lang="en">${l}</em></span>`).join('')+'</div>';
+
+const draw=()=>{
+  const end=S.st==='end',x=BY[S.q[S.i]],last=S.log[S.log.length-1],good=S.log.filter(l=>l.ok).length,no=S.st==='no',ok=S.st==='ok';
+  $('prog').textContent=end?'':`${S.i+1} / ${S.q.length}　맞힘 ${good}`;
+  $('sign').className='sign'+(ok?' ok':no?' no':'');
+  $('word').className='word'+(end||x.w.length>5?' sm':'');
+  $('word').textContent=end?`${S.log.length}문제 중 ${good}개 정답`:x.w;
+  $('pron').textContent=end?'':S.st==='ask'?(S.hint?`[${x.p}]`:''):(no?'오답　':'정답　')+`[${x.p}]`;
+  $('pron').hidden=end;
+  $('ans').hidden=end||no;$('right').hidden=$('mine').hidden=!no;
+  if(no){$('right').textContent=x.a;$('mine').innerHTML=last.u?'내 답 '+`<span lang="en">${diff(last.u,x.a)}</span>`:'';$('mine').hidden=!last.u}
+  const miss=S.log.filter(l=>!l.ok);
+  $('go').textContent=end?(miss.length?`틀린 ${miss.length}개 다시 풀기`:'새로 풀기'):S.st==='ask'?'확인':S.i+1<S.q.length?'다음 낱말':'결과 보기';
+  $('hint').hidden=$('skip').hidden=S.st!=='ask';$('hint').disabled=S.hint;$('help').hidden=end;
+  const f=$('fb');f.hidden=S.st==='ask';
+  if(end){f.innerHTML=miss.length?`<h2>틀린 낱말</h2><ul class="res">${miss.map(l=>{const y=BY[l.w];return`<li><b>${y.w}</b><span class="a" lang="en">${y.a}</span><small>[${y.p}]</small><small>${l.u?'내 답 '+esc(l.u):'건너뜀'}</small></li>`}).join('')}</ul><div class="chips"><button type="button" data-new>새로 풀기</button></div>`:'<h2>모두 맞혔어요</h2><p>아래에서 다른 규칙을 골라 이어서 풀어 보세요.</p>'}
+  else if(S.st!=='ask'){
+    const alt=x.alt.length?`<p>이렇게 적어도 맞아요: <b lang="en">${x.alt.join(', ')}</b></p>`:'';
+    f.innerHTML=(last.why?`<p class="why">${esc(last.why)}</p>`:'')+syl(x)+alt+(NOTE[x.w]?`<p>${NOTE[x.w]}</p>`:'')+[...x.t].filter(c=>RULE[c]).map(c=>`<div class="rule"><h3>${RULE[c][0]}<small>${RULE[c][1]}</small></h3><p>${RULE[c][2]}</p></div>`).join('')}
+  sets()};
+const sets=()=>{const n=wrongs().length,on=P.cats;
+  $('kind').innerHTML=[['b','12월 급식'],['f','음식 전체'],['','지명까지 전체']].map(([v,l])=>`<button type="button" data-f="${v}" aria-pressed="${v===P.deck&&on[0]!=='wrong'}">${l} ${W.filter(x=>x.t.includes(v)).length}개</button>`).join('');
+  $('cats').innerHTML=`<button type="button" data-c="" aria-pressed="${!on.length}">모든 규칙</button>`+CATS.filter(c=>deck().some(x=>[...x.t].some(k=>c[2].includes(k)))).map(c=>`<button type="button" data-c="${c[0]}" aria-pressed="${on.includes(c[0])}">${c[1]}</button>`).join('')+`<button type="button" data-c="wrong" aria-pressed="${on[0]==='wrong'}" ${n?'':'disabled'}>틀린 낱말 ${n}개</button>`;
+  $('nums').innerHTML=[[10,'10문제'],[20,'20문제'],[0,'전부']].map(([v,l])=>`<button type="button" data-n="${v}" aria-pressed="${P.n===v}">${l}</button>`).join('');
+  $('strict').checked=P.strict};
+const say=t=>{$('pron').textContent=t};
+const mark=(u,g)=>{const w=S.q[S.i];S.log.push({w,ok:g.ok,u,why:g.why||''});if(g.ok)delete P.wrong[w];else P.wrong[w]=1;save();S.st=g.ok?'ok':'no';
+  if(g.ok)$('ans').value=[BY[w].a,...BY[w].alt].find(a=>a.toLowerCase()===norm(u).toLowerCase())||BY[w].a;else $('ans').blur();draw()};
+const next=()=>{if(S.i+1<S.q.length){S.i++;S.st='ask';S.hint=false;$('ans').value='';draw();$('ans').focus({preventScroll:true});scrollTo({top:0})}else{S.st='end';$('ans').blur();draw();scrollTo({top:0})}};
+const act=()=>{
+  if(S.st==='end'){const m=S.log.filter(l=>!l.ok).map(l=>l.w);begin(m.length?m:null);if(fine)$('ans').focus();return}
+  if(S.st!=='ask')return next();
+  const u=norm($('ans').value);
+  if(!u){say('먼저 로마자를 입력해 주세요');$('ans').focus();return}
+  if(/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(u)){say('영어 자판으로 바꿔서 입력해 주세요');$('ans').focus();return}
+  mark(u,grade(u,BY[S.q[S.i]],P.strict))};
+$('sign').addEventListener('submit',e=>{e.preventDefault();act()});
+$('go').addEventListener('pointerdown',e=>{if(document.activeElement===$('ans'))e.preventDefault()});
+$('ans').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.repeat||e.isComposing))e.preventDefault()});
+$('ans').addEventListener('input',()=>{if(S.st==='ok')$('ans').value=BY[S.q[S.i]].a;else if(S.st==='ask'&&!S.hint)say('')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat&&S.st!=='ask'&&e.target===document.body){e.preventDefault();act()}});
+$('hint').addEventListener('click',()=>{S.hint=true;draw();$('ans').focus({preventScroll:true})});
+$('skip').addEventListener('click',()=>mark('',{ok:false}));
+$('fb').addEventListener('click',e=>{if(e.target.closest('[data-new]')){begin();scrollTo({top:0})}});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;
+  if(!c)P.cats=[];else if(c==='wrong')P.cats=P.cats[0]==='wrong'?[]:['wrong'];else{P.cats=P.cats.filter(k=>k!=='wrong');P.cats=P.cats.includes(c)?P.cats.filter(k=>k!==c):[...P.cats,c]}
+  save();begin()});
+$('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;P.deck=b.dataset.f;P.cats=P.cats.filter(k=>k!=='wrong');trim();save();begin()});
+$('nums').addEventListener('click',e=>{const b=e.target.closest('button');if(b){P.n=+b.dataset.n;save();begin()}});
+$('strict').addEventListener('change',e=>{P.strict=e.target.checked;save()});
+/* 한국어 음성이 있는 기기에서만 듣기 단추를 보여 줌 */
+const syn=self.speechSynthesis;let voice=null;
+const pick=()=>{try{voice=syn.getVoices().find(v=>/^ko/i.test(v.lang))||null}catch{}$('say').hidden=!voice};
+if(syn){pick();try{syn.addEventListener('voiceschanged',pick)}catch{}}
+$('say').addEventListener('click',()=>{try{syn.cancel();const u=new SpeechSynthesisUtterance(BY[S.q[S.i]].w);u.lang='ko-KR';u.voice=voice;u.rate=.85;syn.speak(u)}catch{$('say').hidden=true}});
+$('tv').innerHTML=[...JV].map((j,i)=>`<span><b>${j}</b><em lang="en">${VOW[i]}</em></span>`).join('');
+$('tc').innerHTML=[['ㄱ','g, k'],['ㄲ','kk'],['ㅋ','k'],['ㄷ','d, t'],['ㄸ','tt'],['ㅌ','t'],['ㅂ','b, p'],['ㅃ','pp'],['ㅍ','p'],['ㅈ','j'],['ㅉ','jj'],['ㅊ','ch'],['ㅅ','s'],['ㅆ','ss'],['ㅎ','h'],['ㄴ','n'],['ㅁ','m'],['ㅇ','ng'],['ㄹ','r, l']].map(([a,b])=>`<span><b>${a}</b><em lang="en">${b}</em></span>`).join('');
+const start=d=>{if(d?.S?.q?.length&&d.S.k===P.deck&&d.S.q.every(w=>BY[w])){S=d.S;draw();if(S.st!=='no'&&S.st!=='end')$('ans').value=d.v||''}else begin();if(fine&&S.st==='ask')$('ans').focus({preventScroll:true})};
+const hot=self.claude?.hot;hot?.snapshot?.(()=>({S,v:$('ans').value}));
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+}
+</script>
+</body>
+</html>
